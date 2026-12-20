@@ -1,0 +1,61 @@
+name: Sync Docs to Wiki
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "ru/**"
+      - "specs/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-wiki:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout documentation repository
+        uses: actions/checkout@v4
+
+      - name: Mirror markdown files to GitHub Wiki
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          WIKI_URL="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.wiki.git"
+          rm -rf /tmp/wiki
+          git clone "$WIKI_URL" /tmp/wiki
+
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+
+          root = Path(".")
+          wiki = Path("/tmp/wiki")
+          excluded = {"engine-audit.md"}
+
+          for src_root in (root / "ru", root / "specs"):
+              if not src_root.is_dir():
+                  continue
+              for src in sorted(src_root.rglob("*.md")):
+                  if src.name in excluded or "outdated" in {p.lower() for p in src.parts}:
+                      continue
+                  text = src.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
+                  dst = wiki / src.name
+                  if dst.exists() and dst.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n") == text:
+                      continue
+                  dst.write_bytes(text.encode("utf-8"))
+          PY
+
+          cd /tmp/wiki
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Wiki is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "docs: sync wiki pages from main"
+          git push origin master
