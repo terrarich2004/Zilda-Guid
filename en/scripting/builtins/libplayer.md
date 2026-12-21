@@ -10,7 +10,9 @@ Creates a player and returns id.
 player.delete(id: int)
 ```
 
-Deletes a player by id.
+Deletes a player by ID. Deleting the active client player raises an error.
+During player updates, removal is deferred until the current player iteration
+and its callbacks finish.
 
 ```lua
 player.get_pos(playerid: int) -> number, number, number
@@ -172,7 +174,7 @@ Returns an array of player IDs within a sphere with center `center` and radius `
 player.get_all() -> table<int>
 ```
 
-Returns an array of all active player IDs.
+Returns an array of active player IDs, excluding suspended players.
 
 ```lua
 player.get_nearest(position: vec3) -> int
