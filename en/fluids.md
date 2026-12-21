@@ -38,7 +38,7 @@ if s then print(s.id, s.level, s.falling, s.source, s.contained, s.height) end
 
 Height is measured at the cell center. fluid.get returns nil outside liquid. Use fluid.is_source and fluid.get_flow for source status and current direction. fluid.set_source, fluid.set_level(x,y,z,level,falling?) and fluid.remove return true when the cell changes.
 
-fluid.schedule_update(x,y,z,delay) and block.schedule_tick(x,y,z,delay) use independent queues for fluid simulation and the block's on_scheduled_tick handler. A world runs at 20 ticks per second. The earliest deadline wins per channel and position. Up to 1024 jobs run per tick. Jobs skip missing cells and changed block IDs. Loading a section wakes exposed sources and streams. Script timers are transient.
+fluid.schedule_update(x,y,z,delay) and block.schedule_tick(x,y,z,delay) use independent queues for fluid simulation and the block's on_scheduled_tick handler. A world runs at 20 ticks per second. The earliest deadline wins per channel and position. Native fluid simulation and Luau callbacks each process up to 1024 jobs per tick. Native fluids share a soft 2 ms frame budget. Excess work carries over to later frames, including when lighting falls behind. Jobs skip missing cells and changed block IDs. Loading a section wakes exposed sources and streams. Script timers are transient.
 
 Four user bits starting at offset (0–4, default 0) store level and falling. Keep variant bits separate. Zero state in existing saves becomes a classic source. Raw block.set replaces the complete state.
 
