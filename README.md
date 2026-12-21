@@ -10,6 +10,7 @@
 * [Руководство по моддингу](ru/modding-guide.md) — создание контент-паков, блоков, предметов, сущностей и скриптов.
 * [Контент-паки](ru/content-packs.md) — структура, зависимости и ресурсы пакетов.
 * [Свойства блоков](ru/block-properties.md) и [Модели блоков](ru/block-models.md) — геометрия, освещение, физика, `uv-lock`, `transparency-radius` и `plant-soils`.
+* [Текучие блоки и API fluid](ru/fluids.md) — симуляция жидкостей (`classic`, `finite`, `custom`), `waterloggable`, физика потока и Luau API.
 * [Свойства предметов](ru/item-properties.md) и [Свойства сущностей](ru/entity-properties.md).
 * [3D-модели (.model)](ru/model.md), [Анимации (.anim)](ru/anim.md) и [Риггинг](ru/rigging.md).
 * [Генератор мира](ru/world-generator.md) — рельеф, биомы, пещеры, карты высот и структуры.
@@ -23,7 +24,7 @@
 ### Luau API
 * [Основы скриптинга на Luau](ru/scripting.md)
 * [world](ru/scripting/builtins/libworld.md) — управление миром, биомы, вертикальные границы и передача чанков.
-* [block](ru/scripting/builtins/libblock.md) — работа с блоками, вариантами и состояниями.
+* [block](ru/scripting/builtins/libblock.md) — работа с блоками, вариантами, состояниями и отложенными тиками.
 * [entities](ru/scripting/builtins/libentities.md) — спавн сущностей и компоненты.
 * [pathfinding](ru/scripting/builtins/libpathfinding.md) — маршрутизация и размеры агента.
 * [file](ru/scripting/builtins/libfile.md), [network](ru/scripting/builtins/libnetwork.md), [inventory](ru/scripting/builtins/libinventory.md).

@@ -55,6 +55,12 @@ function on_random_update(x, y, z)
 Вызывается в случайные моменты времени (рост травы на блоках земли)  
 
 ```lua
+function on_scheduled_tick(x, y, z)
+```
+
+Вызывается по истечении задержки, заданной через `block.schedule_tick(x, y, z, delay)`, а также для текучих блоков с `simulation = "custom"` при активации или вызове `fluid.schedule_update(x, y, z, delay)`.
+
+```lua
 function on_blocks_tick(tps: int)
 ```
 

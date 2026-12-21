@@ -45,6 +45,12 @@ function on_random_update(x, y, z)
 Called on random block update (grass growth)
 
 ```lua
+function on_scheduled_tick(x, y, z)
+```
+
+Called when a delay scheduled via `block.schedule_tick(x, y, z, delay)` expires, and for custom fluid blocks (`simulation = "custom"`) on activation or `fluid.schedule_update(x, y, z, delay)`.
+
+```lua
 function on_blocks_tick(tps: int)
 ```
 

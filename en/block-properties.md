@@ -1,5 +1,7 @@
 # Block properties
 
+[Flowing blocks and the fluid API](fluids.md)
+
 ## Visual & Audio
 
 ### *texture*

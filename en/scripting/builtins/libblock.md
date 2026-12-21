@@ -40,6 +40,11 @@ block.place(x: int, y: int, z: int, id: int, states: int, [optional] playerid: i
 -- playerid is optional
 block.destruct(x: int, y: int, z: int, playerid: int)
 
+-- Schedules on_scheduled_tick(x, y, z) after delay world ticks (minimum 1, 20 TPS).
+-- Returns true when the cell is loaded and the block defines on_scheduled_tick.
+-- Independent from fluid ticks; repeated scheduling keeps the earliest deadline (up to 1024 jobs per tick).
+block.schedule_tick(x: int, y: int, z: int, delay: int) -> bool
+
 -- Compose the complete state as an integer
 block.compose_state(state: {rotation: int, segment: int, userbits: int}) -> int
 
@@ -126,6 +131,7 @@ block.seek_origin(x: int, y: int, z: int) -> int, int, int
 Each voxel has eight user bits. For both functions, `offset` is zero-based
 (0–7) and `bits` must be between 1 and `8 - offset`. An invalid range raises
 an error. For an extended block these functions use its origin cell.
+For fluid and `waterloggable` blocks, `block.set_user_bits` raises an error if the range overlaps reserved fluid bits (use the `fluid` library, see [Flowing blocks and the fluid API](../../fluids.md)), while `block.set_states` preserves those bits.
 
 ```lua
 block.get_user_bits(x: int, y: int, z: int, offset: int, bits: int) -> int
