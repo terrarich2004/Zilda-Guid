@@ -35,15 +35,13 @@ Checks if the specified path is writable.
 file.write(path: str, text: str) -> boolean
 ```
 
-Overwrites a text file. Returns `true` if writing and flushing the stream
-succeed, and `false` if the stream reports a failure. A path without write
-access raises an error.
+Overwrite text file.
 
 ```python
-file.write_bytes(path: str, data: Bytearray | array of integers) -> boolean
+file.write_bytes(path: str, data: array of integers)
 ```
 
-Overwrites a binary file. The return value and write-access check work as in `file.write`.
+Overwrite binary file with bytes array.
 
 ```python
 file.length(path: str) -> int
@@ -153,7 +151,7 @@ file.name(path: str) --> str
 
 Extracts the file name from the path. Example: `world:data/base/config.toml` -> `config.toml`.
 
-```lua
+``lua
 file.stem(path: str) --> str
 ```
 

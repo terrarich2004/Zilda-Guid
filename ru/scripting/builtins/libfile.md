@@ -58,12 +58,11 @@ file.readlines(путь: string) -> table<string>
 -- Читает файл в массив байт. При значении usetable = false возвращает Bytearray вместо table.
 file.read_bytes(путь: string, [опционально] usetable: boolean=false) -> Bytearray | table<number>
 
--- Перезаписывает текстовый файл. Возвращает true при успешной записи и сбросе буфера,
--- false при сбое потока. Если запись по пути запрещена, выдаёт ошибку.
+-- Записывает текст в файл (с перезаписью)
 file.write(путь: string, текст: string) -> boolean
 
--- Перезаписывает файл массивом байтов. Результат и проверка доступа как у file.write.
-file.write_bytes(путь: string, data: Bytearray | table<number>) -> boolean
+-- Записывает массив байт в файл (с перезаписью)
+file.write_bytes(путь: string, data: table<number>)
 
 -- Удаляет файл. Возращает true если файл существовал. Бросает исключение при нарушении доступа.
 file.remove(путь: string) -> boolean
