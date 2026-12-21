@@ -64,7 +64,9 @@ function on_block_present(x, y, z)
 Called for a specific block when it appears in the world (generated/loaded/placed).
 The call occurs within a time period that may depend on the event queue load.
 Under light load, it occurs during the first tick interval of the block.
-on_block_tick is not called until the event is called.
+For blocks using both events, `on_block_present` runs before the first
+`on_block_tick`. If the block is removed or unloaded before its pending
+`on_block_present` runs, the queued call is cancelled.
 
 ```lua
 function on_block_removed(x, y, z)
@@ -120,7 +122,8 @@ Called before world save.
 function on_world_tick()
 ```
 
-Called 20 times per second
+Called once per world tick (20 ticks per second). Several calls can occur in
+one update if several world ticks have elapsed.
 
 ```lua
 function on_world_quit()
