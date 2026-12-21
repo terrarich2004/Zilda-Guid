@@ -67,7 +67,8 @@ block.get_picking_item(id: int) -> int
 -- Returns the block variant index
 block.get_variant(x: int, y: int, z: int) -> int
 
--- Sets the block variant by index
+-- Sets the block variant by index, preserving user bits outside the variant field.
+-- For an extended block the variant is written to its origin cell.
 block.set_variant(x: int, y: int, z: int, index: int)
 
 -- Checks if an block has specified tag
@@ -97,6 +98,7 @@ block.get_Z(id: int, rotation: int) -> int, int, int
 block.get_rotation(x: int, y: int, z: int) -> int
 
 -- Set block rotation by index.
+-- An extended block must be fully loaded and intact to rotate.
 block.set_rotation(x: int, y: int, z: int, rotation: int)
 ```
 
@@ -121,18 +123,20 @@ block.seek_origin(x: int, y: int, z: int) -> int, int, int
 
 ## User bits
 
-Part of a voxel data used for scripting. Size: 8 bit.
+Each voxel has eight user bits. For both functions, `offset` is zero-based
+(0–7) and `bits` must be between 1 and `8 - offset`. An invalid range raises
+an error. For an extended block these functions use its origin cell.
 
 ```lua
 block.get_user_bits(x: int, y: int, z: int, offset: int, bits: int) -> int
 ``` 
 
-Get specified bits as an unsigned integer.
+Get the specified bits as an unsigned integer. Returns `0` if the cell is unavailable.
 
 ```lua
-block.set_user_bits(x: int, y: int, z: int, offset: int, bits: int, value: int) -> int
+block.set_user_bits(x: int, y: int, z: int, offset: int, bits: int, value: int)
 ```
-Set specified bits.
+Write the lowest `bits` bits of `value` at the specified offset. Other user bits are preserved.
 
 ## Raycast
 
