@@ -65,6 +65,7 @@ The main properties described in the configuration file:
 - **player-min-spawn-height**, **player-max-spawn-height** - specifying the **preferred** vertical spawn zone.
   Specifying a minimum height allows you to minimize the chance of spawning in underground voids, just as specifying a maximum allows you to minimize the chance of spawning on suspiciously dense cloud.
 - **caves** - procedural 3D cave generation settings section:
+  * [Adaptive caves, entrances and DensityMap operations](world-generator-caves.md)
   * `enabled` (bool) - enable/disable cave generator.
   * `cheese-caves` (bool) - generate spacious karst halls with pillars (default: true).
   * `cheese-scale` (float) - hall noise frequency (default: 0.012).
@@ -72,9 +73,9 @@ The main properties described in the configuration file:
   * `spaghetti-caves` (bool) - generate winding 3D tunnels (default: true).
   * `spaghetti-scale` (float) - tunnel noise frequency (default: 0.024).
   * `surface-openings` (bool) - natural cave entrances in mountains and hills (default: true).
-  * `surface-cutoff` (int) - topsoil layer protection depth (default: 5).
-  * `min-height`, `max-height` (int) - vertical generation range.
-  * `water-level` (int) - aquifer water table height (flooded underground lakes).
+  * `surface-cutoff` (int) - legacy topsoil protection depth (default: 5).
+  * `min-height`, `max-height` (int) - legacy vertical generation range.
+  * `water-level` (int) - upper limit for local pools in adaptive mode.
   * `water-block` (string) - water block name (e.g. `"base:water"`).
   * `floor-block` (string) - sediment floor block name (e.g. `"base:sand"`).
 

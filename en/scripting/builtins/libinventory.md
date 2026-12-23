@@ -13,6 +13,8 @@ inventory.get(
 -- Returns item ID and count. 
 
 -- Set slot content, deleting the data contained before.
+-- Counts above item.stack_size(itemid) raise an error and leave the slot unchanged.
+-- Use inventory.add to distribute larger quantities across multiple slots.
 inventory.set(
     -- inventory ID
     invid: int,
@@ -25,6 +27,7 @@ inventory.set(
 )
 
 -- Sets the count of items in the slot without affecting the data if the argument is non-zero.
+-- Increasing the count checks the item's stack limit.
 inventory.set_count(
     -- inventory ID
     invid: int,
@@ -186,15 +189,18 @@ inventory.clone(invid: int) -> int
 
 -- Move an item from slotA of invA to slotB of invB. 
 -- invA may be the same as invB.
--- If slotB will be chosen automatically if argument is not specified.
+-- Omit slotB to choose a destination automatically.
+-- Slot indices start at zero. Invalid slots raise an error.
 -- The move may be incomplete if the available slot has no enough stack space.
-inventory.move(invA: int, slotA: int, invB: int, slotB: int)
+inventory.move(invA: int, slotA: int, invB: int, [optional] slotB: int)
 
 -- Moves an item from slotA of inventory invA to a suitable slot(s)
 -- in the specified range of inventory invB.
 -- invA may be the same as invB.
 -- The move may be incomplete if the available slots are filled.
-inventory.move(
+-- rangeEnd is inclusive and defaults to the last slot.
+-- Out-of-bounds and reversed ranges raise an error.
+inventory.move_range(
     invA: int, 
     slotA: int, 
     invB: int, 

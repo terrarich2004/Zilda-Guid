@@ -11,6 +11,7 @@ Add a `fluid` object to an unrotated single-cell block. This enables translucent
     "fluid": {
         "simulation": "classic",
         "tick-delay": 12,
+        "fall-delay": 4,
         "max-level": 6,
         "level-drop": 2,
         "slope-search-distance": 3,
@@ -27,6 +28,12 @@ Supply both textures or omit textures to reuse the block texture. Opacity multip
 - **classic** prioritizes downward movement. Level zero without falling is a source. A horizontal step adds level-drop until max-level (1–7). The slope search radius is 0–8. Enable source-formation to require source-neighbors (1–4, default 2) horizontal sources. By default source-requires-support also requires an obstacle or source below.
 - **finite** transfers max-level + 1 − level units down and shares remaining volume with lower neighbors. A full cell can drain. Classic source and slope rules do not apply.
 - **custom** calls the block script's on_scheduled_tick(x,y,z) on activation. Implement movement with the functions below.
+
+### Timing
+
+`tick-delay` defaults to 5 world ticks. In `classic` mode, `fall-delay` sets the automatic update interval for cells already marked as falling. It defaults to `tick-delay`. Both accept 1–120000 ticks. The `finite` and `custom` modes ignore `fall-delay`. An explicit `fluid.schedule_update` uses its own delay.
+
+For `base:water`, the first step from a source and each horizontal step take 3 ticks (150 ms). A falling column updates every tick (50 ms), including its first spread on impact. Further horizontal steps use 3 ticks again. Queued updates can take longer under load. Intervals below 5 ticks also speed up the moving texture in `classic` mode. Set `physics.flow-force` separately to control how strongly the current pushes bodies.
 
 ## Luau
 
