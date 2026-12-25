@@ -4,7 +4,7 @@ File format BNF (RFC 5234):
 
 ```bnf
 file    = header (*chunk) offsets   complete file
-header  = magic %x02 byte           magic number, version and compression
+header  = magic %x03 byte           magic number, version and compression
                                     method
 
 magic   = %x2E %x56 %x4F %x58       '.VOXREG\0'
@@ -15,7 +15,7 @@ chunk   = uint32 uint32 (*byte)     byte array with size and source size
                                     decompressed chunk data size
 
 offsets = (1024*uint32)             offsets table
-int32   = 4byte                     unsigned big-endian 32 bit integer
+uint32  = 4byte                     unsigned little-endian 32 bit integer
 byte    = %x00-FF                   8 bit unsigned integer
 ```
 
