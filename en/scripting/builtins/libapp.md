@@ -115,6 +115,8 @@ app.close_world(
 )
 ```
 
+The server saves an open named world when its script finishes or the server shuts down normally. Test mode skips this automatic save. Use `app.close_world(false)` to discard changes explicitly.
+
 ## Engine settings and information
 
 ```lua

@@ -102,8 +102,10 @@ Initiates TCP connection.
 The Socket class has the following methods:
 
 ```lua
--- Sends a byte array
-socket:send(table|ByteArray|str)
+-- Returns bytes queued, or 0 when disconnected. Delivery is asynchronous.
+-- If the entire payload does not fit in the 4 MiB queue, raises an error
+-- without accepting a partial message.
+socket:send(table|ByteArray|str) -> int
 
 -- Reads the received data
 socket:recv(
@@ -117,7 +119,8 @@ socket:recv(
 
 -- Asynchronous version for use in coroutines.
 -- Waits for the entire specified number of bytes to be received.
--- If socket closes, function works like socket:recv
+-- Returns the remaining bytes or nil at EOF.
+-- Both recv_async and peek_async accept lengths from 0 to 4,194,304.
 socket:recv_async(
     -- Size of the byte array to read
     length: int,
@@ -139,6 +142,8 @@ socket:peek_async(
 ) -> nil|table|Bytearray
 
 -- Closes the connection
+-- Stops receiving and allows up to five seconds for pending writes.
+-- Application shutdown cancels any remaining transfers.
 socket:close()
 
 -- Returns the number of data bytes available for reading
