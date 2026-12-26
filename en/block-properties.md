@@ -142,7 +142,7 @@ Variability parameters are specified in the `state-based` block:
 
 - `offset` specifies the bit offset from which the variant index starts. (Default is 0)
 - `bits` specifies the number of bits encoding the variant index. (Default is 4).
-Currently, the maximum number of variants is 16, so specifying more than 4 bits does not make practical sense.
+Use `bits: 6` for 64 variants including the base block (index 0). The array may contain at most `min(2^bits, 64) - 1` entries. Missing entries and indices above 63 use the base block. The field must fit within 8 bits including the offset.
 
 Properties available for variance:
 - model
