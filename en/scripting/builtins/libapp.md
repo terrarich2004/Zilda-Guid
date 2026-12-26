@@ -117,6 +117,8 @@ app.close_world(
 
 The server saves an open named world when its script finishes or the server shuts down normally. Test mode skips this automatic save. Use `app.close_world(false)` to discard changes explicitly.
 
+Named worlds must use a single safe directory name inside `worlds` (without path separators, `..`, reserved device names, or control characters). Passing `""` to `app.new_world` still creates a nameless world.
+
 ## Engine settings and information
 
 ```lua
@@ -144,6 +146,10 @@ app.get_setting_info(name: str) -> {
 
 -- Brings the window to front and sets input focus.
 app.focus()
+
+-- Opens an http:// or https:// URL in the default browser after user confirmation.
+-- Rejects other schemes, whitespace, control characters, backslashes, and userinfo (@) in authority.
+app.open_url(url: str)
 ```
 
 ## Paths and entry points

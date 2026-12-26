@@ -25,6 +25,12 @@ function on_placed(x, y, z, playerid)
 Вызывается после установки блока игроком
 
 ```lua
+function on_break(x, y, z, playerid)
+```
+
+Вызывается до удаления блока, в том числе через `block.destruct`. Можно прочитать вариант и данные блока. Если игрока нет, `playerid` равен `-1`. Возвращаемое значение игнорируется.
+
+```lua
 function on_broken(x, y, z, playerid)
 ```
 

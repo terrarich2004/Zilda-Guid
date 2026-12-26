@@ -15,6 +15,12 @@ function on_placed(x, y, z, playerid)
 Called on block placed by player
 
 ```lua
+function on_break(x, y, z, playerid)
+```
+
+Runs before removal, including via `block.destruct`. The original variant and block data are still available. Without a player, `playerid` is `-1`. The return value is ignored.
+
+```lua
 function on_broken(x, y, z, playerid)
 ```
 
